@@ -20,12 +20,11 @@ shared hosted dev environment that I do not control.
 | Contract checks | **Field-level assertions** + a spec snapshot in the repo | The published OpenAPI documents no response bodies (PS-BUG-005), so schema validation is impossible. | jsonschema/openapi-core: installed, then removed once the gap was found. |
 | Reports | **pytest-html** (self-contained) + **JUnit XML** | HTML for people, with the request/response in each failure; XML for CI and for generating the test-case workbook. | Allure: nicer, but needs a Java CLI to view. |
 | Secrets | **python-dotenv**, `.env` git-ignored, `.env.example` committed | Admin credentials from the brief never enter the repo. | — |
-| Exploration | **Swagger UI** (`/docs`) and short probe scripts (`scripts/recon_*.py`) | Probes are kept, so every claim in the strategy and bug reports can be re-run. | Ad hoc Postman collections: not versioned with the tests. |
+| Exploration | **Swagger UI** (`/docs`) and short Python probe scripts | Fast probing before writing tests; every finding that matters was turned into an automated test, so each bug report can be re-run from the suite. | Ad hoc Postman collections: not versioned with the tests. |
 | Front-end checks | **Static scan of the Next.js bundles** (Python) + **manual browser pass** in Chrome | The scan finds raw-HTML sinks, client-side secrets and token storage without logging in; the manual pass confirms rendering of planted payloads. | Full Playwright UI suite: low return for the timebox given the API-first risk profile. |
 | Mobile | **Manual smoke on an Android emulator** | A smoke-level pass fits the timebox. | Appium: setup cost does not fit 3 days. |
 | Test cases | **Excel workbook built by script** (**openpyxl**; formulas checked with **pycel**) | One row per automated test, generated from the catalogue and the latest JUnit results, so documentation and code cannot drift. Summary counts are live formulas. | Hand-maintained spreadsheet: goes stale after the first re-run. |
-| Strategy | **Shared doc** | Reviewers can comment in place. | — |
-| Project guide | **ReportLab** PDF | A step-by-step record of the work for a non-specialist reader. | — |
+| Strategy | **Shared doc**, exported to `docs/Test_Strategy.md` | Reviewers can comment in place; the repo copy travels with the submission. | — |
 
 ## Trade-offs I accepted
 

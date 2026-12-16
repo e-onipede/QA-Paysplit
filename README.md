@@ -4,6 +4,17 @@ Risk-based automated tests for PaySplit (salary-splitting fintech), written for 
 Talent Nation QA assessment. Tests run against the hosted dev API and judge behaviour
 against PRD v1.2 (requirement IDs FR-xx are cited in each test docstring).
 
+## Submission contents
+
+| Deliverable (from the brief) | Where |
+| --- | --- |
+| Test plan / strategy | [docs/Test_Strategy.md](docs/Test_Strategy.md) |
+| Test-case set | [docs/PaySplit_Test_Cases.xlsx](docs/PaySplit_Test_Cases.xlsx) |
+| Automated test repository | this repository: `tests/`, `paysplit/` (run instructions below) |
+| Bug reports | [docs/bugs/](docs/bugs/) — PS-BUG-001 to PS-BUG-006 |
+| Test summary report and quality verdict | [docs/Test_Summary_Report.md](docs/Test_Summary_Report.md) — verdict: No-go |
+| Tool-choice writeup | [docs/Tool_Choice_Writeup.md](docs/Tool_Choice_Writeup.md) |
+
 ## What it covers
 
 | Suite | Risk | What it proves |
@@ -43,7 +54,6 @@ copy .env.example .env   # add the admin credentials from the brief
 
 - `-m p1` runs only P1 risks. `-n 2` runs two workers; more workers hit mail.tm's rate limit.
 - A full run creates ~60 users and takes roughly 10–15 minutes, mostly KYC and email waits.
-- `scripts/recon_*.py` are the exploratory probes used to learn the API before writing tests.
 - Test-case workbook: `python scripts/build_test_cases.py reports/<run>.xml` rebuilds
   `docs/PaySplit_Test_Cases.xlsx` (catalogue in `scripts/test_case_data.py`, results from JUnit XML).
 - Bug reports: `docs/bugs/PS-BUG-*.md`. Spec snapshot: `docs/api/openapi.json`.

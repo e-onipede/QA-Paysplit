@@ -17,7 +17,7 @@ class Settings:
     admin_email: str = os.getenv("PAYSPLIT_ADMIN_EMAIL", "")
     admin_password: str = os.getenv("PAYSPLIT_ADMIN_PASSWORD", "")
     user_password: str = os.getenv("PAYSPLIT_TEST_PASSWORD", "Qa!Test12345")
-    # KYC test identity accepted by the dev environment (see docs/journal.md)
+    # KYC test identity accepted by the dev environment (sandbox BVN, see README)
     test_bvn: str = os.getenv("PAYSPLIT_TEST_BVN", "")
     test_nin: str = os.getenv("PAYSPLIT_TEST_NIN", "")
 
